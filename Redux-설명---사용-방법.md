@@ -11,12 +11,12 @@ redux라는 것을 이용해 모든 데이터를 **전역으로** 보관하여 �
 - react-redux, redux 라이브러리를 package.json에 추가
 - 우리 App.js가 다음과 같이 되어 있는데용.
 
-`import { registerRootComponent } from 'expo';
-import App from './app/App';
-import React from 'react';
-import { Provider } from 'react-redux';
-import { createStore } from 'redux';
-import reducer from './app/store/reducers/index';
+``import { registerRootComponent } from 'expo';`
+`import App from './app/App';`
+`import React from 'react';`
+`import { Provider } from 'react-redux';`
+`import { createStore } from 'redux';`
+`import reducer from './app/store/reducers/index';`
 
 const store = createStore(reducer);
 const AppContainer = () => 
