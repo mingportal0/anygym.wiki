@@ -9,24 +9,22 @@ redux라는 것을 이용해 모든 데이터를 **전역으로** 보관하여 �
 **Redux를 사용하기 위해 필요한 것**
 
 - react-redux, redux 라이브러리를 package.json에 추가
-- App.js를 수정
+- App.js에서 Provider라는 것을 import하여 전체 App을 감싸 줌
+- store라는 것을 만들어 Provider에 넣어주면 이제 App의 모든 state를 전역으로 가지고 있을 수 있게 됨
 
 `import { registerRootComponent } from 'expo';
 import App from './app/App';
 import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore } from 'redux';
-import reducer from './app/store/reducers/index';`
+import reducer from './app/store/reducers/index';
 
 const store = createStore(reducer);
 const AppContainer = () => 
     <Provider store={store}>
         <App/>
     </Provider> 
-registerRootComponent(AppContainer); `
-
-- 여기서 Provider라는 것을 import하여 전체 App을 감싸줍니다.
-- 그리고 store라는 것을 만들어 Provider에 넣어주면 이제 App의 모든 state를 전역으로 가지고 있을 수 있게 됩니다.
+registerRootComponent(AppContainer);`
 
 **프로젝트 구조**
 우리 프로젝트에는 store 디렉토리가 이미 만들어져 있던데 원래 처음 만들 때 자동으로 생기나용?
